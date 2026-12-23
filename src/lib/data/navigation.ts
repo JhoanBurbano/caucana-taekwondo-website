@@ -8,5 +8,4 @@ export const NAV_LINKS: NavLink[] = [
   { name: 'Planes', href: '#planes' },
   { name: 'Galería', href: '#galeria' },
   { name: 'Contacto', href: '#contacto' },
-  { name: 'Uniforme', href: '#uniforme' },
 ];

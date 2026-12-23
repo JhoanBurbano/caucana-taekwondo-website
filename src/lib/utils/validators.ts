@@ -15,10 +15,11 @@ export const validators = {
    * Valida teléfono colombiano (10 dígitos, puede empezar con +57)
    */
   phone: (value: string): boolean => {
-    const cleaned = value.replace(/\s+/g, '').replace(/[-\+]/g, '');
-    const phoneRegex = /^(\+57)?[0-9]{10}$/;
-    return phoneRegex.test(cleaned);
+    // Solo dígitos: acepta «300 123 4567», «300-123-4567» y «+57 300 123 4567».
+    const digits = value.replace(/\D/g, '');
+    return /^(57)?3\d{9}$/.test(digits) || /^(57)?60\d{8}$/.test(digits);
   },
+
 
   /**
    * Valida número de identificación colombiana

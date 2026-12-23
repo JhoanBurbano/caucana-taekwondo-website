@@ -7,7 +7,7 @@ export function LocationPanel() {
     <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
       <div className="space-y-4">
         <div className="rounded-card border border-white/10 bg-black/40 p-5">
-          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/45">
+          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/60">
             <MapPin className="h-4 w-4 text-brand" aria-hidden /> Dirección
           </p>
           <p className="text-[17px] text-white">
@@ -20,24 +20,28 @@ export function LocationPanel() {
         </div>
 
         <div className="rounded-card border border-white/10 bg-black/40 p-5">
-          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/45">
+          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/60">
             <Phone className="h-4 w-4 text-brand" aria-hidden /> Teléfono
           </p>
           <a
             href={`tel:${CONTACT.phoneTel}`}
-            onClick={() => analytics.phoneClick('tab_ubicacion')}
+            onClick={() => analytics.contactClick('telefono', 'tab_ubicacion')}
             className="text-[17px] text-white hover:text-brand-light"
           >
             {CONTACT.phoneDisplay}
           </a>
-          <p className="mt-1 text-[13px] text-white/45">Atendemos por mensaje, no por llamada.</p>
+          <p className="mt-1 text-[13px] text-white/60">Atendemos por mensaje, no por llamada.</p>
         </div>
 
         <div className="rounded-card border border-white/10 bg-black/40 p-5">
-          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/45">
+          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/60">
             <Mail className="h-4 w-4 text-brand" aria-hidden /> Correo
           </p>
-          <a href={`mailto:${CONTACT.email}`} className="text-[17px] text-white hover:text-brand-light">
+          <a
+            href={`mailto:${CONTACT.email}`}
+            onClick={() => analytics.contactClick('correo', 'tab_ubicacion')}
+            className="text-[17px] text-white hover:text-brand-light"
+          >
             {CONTACT.email}
           </a>
         </div>
@@ -46,7 +50,7 @@ export function LocationPanel() {
           href={MAPS_OPEN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => analytics.ctaClick('Cómo llegar', 'tab_ubicacion')}
+          onClick={() => analytics.contactClick('mapa', 'tab_ubicacion')}
           className="btn-secondary w-full"
         >
           <Navigation className="h-4 w-4" aria-hidden />

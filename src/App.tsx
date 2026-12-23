@@ -7,6 +7,7 @@ import { ErrorBoundary } from './shared/ErrorBoundary';
 import { Toaster } from './components/ui/toaster';
 import { SkeletonLoader } from './shared/SkeletonLoader';
 import { WhatsAppButton } from './components/features/WhatsAppButton';
+import { ConsentBanner } from './components/features/ConsentBanner';
 
 const AboutSection = lazy(() => import('./components/sections/AboutSection').then((m) => ({ default: m.AboutSection })));
 const ProgramsSection = lazy(() =>
@@ -64,6 +65,7 @@ export default function App() {
         <Toaster />
         <WhatsAppButton />
         <StickyMobileCTA />
+        <ConsentBanner />
       </div>
     </ErrorBoundary>
   );

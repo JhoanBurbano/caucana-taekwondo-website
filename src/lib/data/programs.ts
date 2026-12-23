@@ -3,7 +3,7 @@ import type { Program } from '../types';
 export const PROGRAMS: Program[] = [
   {
     id: 'taekwondo',
-    title: 'Taekwondo ITF',
+    title: 'Taekwon-Do ITF',
     tagline: 'El corazón de la academia',
     description:
       'Formas (tul), combate, rompimiento y defensa personal. Un proceso técnico completo para competir y para formar carácter.',

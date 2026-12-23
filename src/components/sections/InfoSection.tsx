@@ -97,7 +97,7 @@ export const InfoSection = memo(function InfoSection() {
                   style={{ scrollMarginTop: 'calc(var(--header-h) + 2rem)' }}
                 >
                   <Icon
-                    className={`h-5 w-5 shrink-0 ${selected ? 'text-brand' : 'text-white/40'}`}
+                    className={`h-5 w-5 shrink-0 ${selected ? 'text-brand' : 'text-white/60'}`}
                     aria-hidden
                   />
                   <span className="min-w-0">
@@ -107,7 +107,7 @@ export const InfoSection = memo(function InfoSection() {
                     >
                       {tab.label}
                     </span>
-                    <span className="hidden text-[12px] leading-tight text-white/45 lg:block">
+                    <span className="hidden text-[12px] leading-tight text-white/60 lg:block">
                       {tab.hint}
                     </span>
                   </span>

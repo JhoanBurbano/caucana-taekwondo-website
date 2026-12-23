@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: '¿Cuánto cuesta empezar, además de la mensualidad?',
     answer:
-      'La matrícula es $100.000 COP, pago único al inscribirse, y solo aplica a Taekwondo ITF. El uniforme oficial (dobok) cuesta $250.000 COP. Aparte y de forma opcional, el conjunto de sudadera y chaqueta rompevientos vale $230.000 COP, o $150.000 COP si prefieres solo la chaqueta. El uniforme se pide desde www.caucanadetaekwondo.com/uniforme-oficial.',
+      'La matrícula es $100.000 COP, pago único al inscribirse, y solo aplica a Taekwon-Do ITF. El uniforme oficial (dobok) cuesta $250.000 COP. Aparte y de forma opcional, el conjunto de sudadera y chaqueta rompevientos vale $230.000 COP, o $150.000 COP si prefieres solo la chaqueta. El uniforme se pide desde www.caucanadetaekwondo.com/uniforme-oficial.',
   },
   {
     question: '¿Desde qué edad pueden empezar los niños?',
@@ -45,13 +45,13 @@ export const FAQ_ITEMS: FAQItem[] = [
       'Una sesión completa de 60 minutos, presentación con el cuerpo técnico, recorrido por el espacio y una recomendación de grupo según edad y objetivos. No necesitas uniforme: llega con ropa cómoda.',
   },
   {
-    question: '¿Cuál es la diferencia entre Taekwondo ITF y WT?',
+    question: '¿Cuál es la diferencia entre Taekwon-Do ITF y WT?',
     answer:
-      'El Taekwondo ITF enfatiza el arte marcial tradicional: defensa personal, formas (tul) y un trabajo más completo de manos y autodefensa. Es un camino de carácter, no solo de deporte olímpico.',
+      'El Taekwon-Do ITF enfatiza el arte marcial tradicional: defensa personal, formas (tul) y un trabajo más completo de manos y autodefensa. Es un camino de carácter, no solo de deporte olímpico.',
   },
   {
     question: '¿Ofrecen Kickboxing y acondicionamiento físico?',
     answer:
-      'Sí. Además de Taekwondo ITF hay Kickboxing y acondicionamiento físico, para complementar el combate o para quien busca fitness con método marcial.',
+      'Sí. Además de Taekwon-Do ITF hay Kickboxing y acondicionamiento físico, para complementar el combate o para quien busca fitness con método marcial.',
   },
 ];

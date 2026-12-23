@@ -13,9 +13,10 @@ export const CONTACT = {
 
 export const WHATSAPP_MESSAGES = {
   trial:
-    'Hola, quiero reservar una clase de prueba gratis en Academia Caucana de Taekwondo ITF.',
-  info: 'Hola, me interesa información sobre clases de Taekwondo ITF en Academia Caucana.',
+    'Hola, quiero reservar una clase de prueba gratis en Academia Caucana de Taekwon-Do ITF.',
+  info: 'Hola, me interesa información sobre clases de Taekwon-Do ITF en Academia Caucana.',
   question: 'Hola, tengo una pregunta sobre Academia Caucana.',
+  news: 'Hola, quiero recibir las novedades de Academia Caucana: clases, exámenes y competencias.',
 } as const;
 
 export function whatsappUrl(message: string = WHATSAPP_MESSAGES.info): string {

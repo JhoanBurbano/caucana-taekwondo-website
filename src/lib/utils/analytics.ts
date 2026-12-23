@@ -1,34 +1,43 @@
 /**
- * Google Analytics 4.
+ * Medición del sitio. El catálogo de eventos vive en docs/EVENTOS.md: si agregas
+ * uno aquí, agrégalo allá.
  *
- * Para activarlo basta con definir el Measurement ID; no hay que tocar código:
+ * Tres destinos, con reglas distintas:
  *
- *   echo 'VITE_GA4_ID=G-XXXXXXXXXX' >> .env.local     # local
- *   (o la variable de entorno equivalente en el hosting)
+ * - **Vercel Web Analytics**: sin cookies ni datos personales, se carga siempre
+ *   (`initVercelAnalytics`). Recibe visitas y los eventos de `analytics.*`.
+ * - **Google Analytics 4**: solo si hay `VITE_GA4_ID` *y* la persona aceptó la
+ *   medición opcional, porque escribe cookies.
+ * - **Microsoft Clarity**: solo si hay `VITE_CLARITY_ID` *y* la persona aceptó.
+ *   Sin ID no carga nada ni se pide consentimiento. Ver ./clarity.ts.
  *
- * Sin esa variable `initAnalytics()` no carga nada y `trackEvent()` solo escribe
- * en consola durante el desarrollo, así que el sitio funciona igual sin GA4.
+ * Nunca se envían nombre ni teléfono: solo de dónde vino el clic y qué eligió.
  */
+
+import { inject, track } from '@vercel/analytics';
 
 declare global {
   interface Window {
-    gtag?: (...args: any[]) => void;
-    dataLayer?: any[];
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
   }
 }
 
-/**
- * Track custom event
- * @param eventName - Name of the event
- * @param eventParams - Event parameters
- */
 export const GA4_ID: string = import.meta.env.VITE_GA4_ID ?? '';
 
+type EventProps = Record<string, string | number | boolean>;
+
+/** Vercel Web Analytics: visitas y eventos. Sin cookies, no necesita consentimiento. */
+export function initVercelAnalytics(): void {
+  if (typeof window === 'undefined') return;
+  inject({ framework: 'vite' });
+}
+
 /**
- * Inyecta gtag.js una sola vez. Se llama desde main.tsx.
+ * Inyecta gtag.js una sola vez. Lo llama ./consent.ts cuando hay consentimiento.
  * Sin `VITE_GA4_ID` no hace nada: ni script, ni cookies, ni peticiones.
  */
-export function initAnalytics(): void {
+export function initGA4(): void {
   if (!GA4_ID || typeof window === 'undefined') return;
   if (document.getElementById('ga4')) return;
 
@@ -39,8 +48,7 @@ export function initAnalytics(): void {
   document.head.appendChild(tag);
 
   const dataLayer = (window.dataLayer = window.dataLayer || []);
-  // gtag.js empuja el objeto `arguments` crudo, no un array: es lo que espera leer
-  // del otro lado. Por eso `function` y no una flecha con rest params.
+  // gtag.js espera el objeto `arguments` crudo, no un array: por eso `function`.
   const gtag = function () {
     // eslint-disable-next-line prefer-rest-params
     dataLayer.push(arguments);
@@ -51,87 +59,39 @@ export function initAnalytics(): void {
   gtag('config', GA4_ID);
 }
 
-export const trackEvent = (eventName: string, eventParams?: Record<string, any>) => {
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', eventName, eventParams);
-  } else if (import.meta.env.DEV) {
-    // `process.env` no existe en el navegador con Vite; DEV sí.
-    console.log('[Analytics]', eventName, eventParams);
+/** Envía un evento a todos los destinos activos. Nunca lanza. */
+export function trackEvent(name: string, props: EventProps = {}): void {
+  if (typeof window === 'undefined') return;
+  try {
+    track(name, props);
+    window.gtag?.('event', name, props);
+    if (import.meta.env.DEV) console.info('[evento]', name, props);
+  } catch {
+    // La medición nunca debe romper un clic.
   }
-};
+}
 
 /**
- * Track page view
- * @param pagePath - Page path
- * @param pageTitle - Page title
+ * Eventos clave. `origen` dice desde qué parte de la página se hizo el clic, con
+ * los valores listados en docs/EVENTOS.md.
  */
-export const trackPageView = (pagePath: string, pageTitle?: string) => {
-  trackEvent('page_view', {
-    page_path: pagePath,
-    page_title: pageTitle || document.title,
-  });
-};
-
-// Eventos predefinidos para Academia Caucana
 export const analytics = {
-  // CTA Clicks
-  ctaClick: (ctaName: string, location: string) => {
-    trackEvent('cta_click', {
-      cta_name: ctaName,
-      location,
-    });
-  },
+  /** Clic en un CTA que lleva al formulario de clase de prueba (#inscripciones). */
+  trialCtaClick: (origen: string) => trackEvent('clase_prueba_cta', { origen }),
 
-  // WhatsApp Click
-  whatsappClick: (source: string) => {
-    trackEvent('whatsapp_click', {
-      source,
-    });
-  },
+  /** El formulario pasó la validación y se abrió WhatsApp con el mensaje. */
+  trialFormSubmit: (grupo: string, programa: string) =>
+    trackEvent('clase_prueba_enviada', { grupo, programa }),
 
-  // Trial Form Submit
-  trialFormSubmit: (_formData: { name: string; phone: string }) => {
-    trackEvent('trial_form_submit', {
-      value: 1, // Valor estimado de lead
-      currency: 'COP',
-      // NO enviar PII como email directamente a menos que sea necesario
-    });
-  },
+  /** El formulario no pasó la validación. `campos`: los que fallaron, separados por coma. */
+  trialFormError: (campos: string) => trackEvent('clase_prueba_error', { campos }),
 
-  // Newsletter Subscription
-  newsletterSubscribe: () => {
-    trackEvent('newsletter_subscribe', {
-      value: 0.5,
-      currency: 'COP',
-    });
-  },
+  /** Clic en cualquier enlace a WhatsApp. */
+  whatsappClick: (origen: string) => trackEvent('whatsapp_click', { origen }),
 
-  // Phone Call Click
-  phoneClick: (source: string) => {
-    trackEvent('phone_click', {
-      source,
-    });
-  },
+  /** Clic en otro canal de contacto: mapa, llamada, correo o redes. */
+  contactClick: (canal: string, origen: string) => trackEvent('contacto_click', { canal, origen }),
 
-  // Social Media Click
-  socialClick: (platform: string, url: string) => {
-    trackEvent('social_click', {
-      platform,
-      url,
-    });
-  },
-
-  // Scroll Depth
-  scrollDepth: (percentage: number) => {
-    trackEvent('scroll_depth', {
-      percent: percentage,
-    });
-  },
-
-  // Video Play
-  videoPlay: (videoTitle: string) => {
-    trackEvent('video_play', {
-      video_title: videoTitle,
-    });
-  },
+  /** Clic en «Pedir el uniforme» (paso de la inscripción ya decidida). */
+  uniformClick: (origen: string) => trackEvent('uniforme_pedido', { origen }),
 };

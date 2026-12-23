@@ -2,9 +2,11 @@ import './styles/globals.css';
 import './index.css';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
-import { initAnalytics } from './lib/utils/analytics';
+import { initVercelAnalytics } from './lib/utils/analytics';
+import { applyStoredConsent } from './lib/utils/consent';
 
-initAnalytics();
+initVercelAnalytics();
+applyStoredConsent();
 
 const root = createRoot(document.getElementById('root')!);
 

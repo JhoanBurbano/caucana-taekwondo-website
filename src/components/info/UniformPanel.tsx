@@ -37,7 +37,7 @@ export function UniformPanel() {
 
       <a
         href={UNIFORM_ORDER_PATH}
-        onClick={() => analytics.ctaClick('Pedir uniforme', 'tab_uniforme')}
+        onClick={() => analytics.uniformClick('tab_uniforme')}
         className="btn-primary mt-6 w-full sm:w-auto"
       >
         <ShoppingBag className="h-4 w-4" aria-hidden />

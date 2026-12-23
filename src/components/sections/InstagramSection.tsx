@@ -57,7 +57,7 @@ export const InstagramSection = memo(function InstagramSection() {
             referrerPolicy="no-referrer-when-downgrade"
           />
 
-          <div className="border-t border-white/10 px-4 py-3 text-center text-[12px] text-white/45">
+          <div className="border-t border-white/10 px-4 py-3 text-center text-[12px] text-white/60">
             ¿No ves las publicaciones?{' '}
             <a
               href={INSTAGRAM_PROFILE_URL}
@@ -76,7 +76,7 @@ export const InstagramSection = memo(function InstagramSection() {
             href={INSTAGRAM_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => analytics.socialClick('instagram', INSTAGRAM_PROFILE_URL)}
+            onClick={() => analytics.contactClick('instagram', 'seccion_instagram')}
             className="btn-secondary inline-flex"
           >
             <Instagram className="h-5 w-5" aria-hidden />

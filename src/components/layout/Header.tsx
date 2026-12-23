@@ -35,7 +35,7 @@ export function Header() {
           <a href="#inicio" className="flex min-h-tap items-center gap-3 rounded-control" onClick={close}>
             <img
               src={getImageUrl('logo-academia-caucana')}
-              alt="Academia Caucana de Taekwondo ITF"
+              alt="Academia Caucana de Taekwon-Do ITF"
               className="h-11 w-11 rounded-full object-cover"
               width={44}
               height={44}
@@ -45,7 +45,7 @@ export function Header() {
                 Academia Caucana
               </span>
               <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-light">
-                Taekwondo ITF
+                Taekwon-Do ITF
               </span>
             </span>
           </a>
@@ -65,7 +65,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <a
               href="#inscripciones"
-              onClick={() => analytics.ctaClick('Reserva tu clase', 'header')}
+              onClick={() => analytics.trialCtaClick('cabecera')}
               className="btn-primary hidden h-11 px-5 text-[15px] lg:inline-flex"
             >
               Reserva tu clase
@@ -107,7 +107,7 @@ export function Header() {
             <a
               href="#inscripciones"
               onClick={() => {
-                analytics.ctaClick('Reserva tu clase gratis', 'menu_movil');
+                analytics.trialCtaClick('menu_movil');
                 close();
               }}
               className="btn-primary mt-4 w-full"
