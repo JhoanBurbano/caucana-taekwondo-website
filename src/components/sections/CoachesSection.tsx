@@ -84,12 +84,12 @@ export const CoachesSection = memo(function CoachesSection() {
               })}
             </div>
 
-            <blockquote className="relative rounded-2xl border-l-[3px] border-brand bg-black/40 px-5 py-4">
-              <Quote className="absolute right-3 top-3 h-7 w-7 text-brand/20" aria-hidden />
+            <blockquote className="rounded-2xl border-l-[3px] border-brand bg-black/40 px-5 py-4">
+              <Quote className="mb-2 h-6 w-6 text-brand/50" aria-hidden />
               <p className="text-[16px] italic leading-relaxed text-white/90">“{m.quote}”</p>
             </blockquote>
 
-            <p className="text-center text-[13px] text-white/45">{m.footerPillars.join(' · ')}</p>
+            <p className="text-center text-[13px] text-white/60">{m.footerPillars.join(' · ')}</p>
 
             <ul className="sr-only">
               {m.achievements.map((a) => (

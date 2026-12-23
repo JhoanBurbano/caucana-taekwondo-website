@@ -1,15 +1,12 @@
 import type { ImageAssetId, LocalAssetId } from '../assets/types';
 
-export interface HeroSlide {
-  id: string;
-  /** ID de imagen en @/lib/assets (background cover) */
+export interface HeroContent {
+  /** ID de imagen en @/lib/assets: foto limpia, sin texto incrustado */
   imageId: ImageAssetId;
+  /** Línea de contexto sobre el título */
+  eyebrow: string;
   title: string;
   subtitle: string;
-  /** Línea de contexto sobre el título */
-  eyebrow?: string;
-  /** Si true, es la modalidad principal (Taekwondo) */
-  primary?: boolean;
 }
 
 export interface Coach {

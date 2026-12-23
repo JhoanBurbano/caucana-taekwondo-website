@@ -58,7 +58,7 @@ export const ASSET_META: AssetMetaMap = {
     credit: 'Academia Caucana de Taekwon-Do ITF',
   },
   'about-training': {
-    alt: 'Instructor de Taekwondo enseñando técnicas de combate a estudiantes en el dojang',
+    alt: 'Instructor de Taekwon-Do enseñando técnicas de combate a estudiantes en el dojang',
     credit: 'Unsplash',
   },
   'gallery-nacional-chia': {
@@ -82,7 +82,7 @@ export const ASSET_META: AssetMetaMap = {
   'coach-3': { alt: 'Instructor Miguel Torres, 4to Dan ITF - Muay Thai training' },
   'coach-4': { alt: 'Instructora Laura Mendoza, 3er Dan ITF - Competencia' },
   'gallery-competition-1': { alt: 'Campeonato Nacional 2024 - Point Fighting Competition' },
-  'gallery-competition-2': { alt: 'Torneo Regional - Sparring de Taekwondo' },
+  'gallery-competition-2': { alt: 'Torneo Regional - Sparring de Taekwon-Do' },
   'gallery-graduation': { alt: 'Examen de Cinturón Negro - Entrenamiento en Dojang' },
   'gallery-training': { alt: 'Entrenamiento Intensivo - Muay Thai Training' },
   'gallery-event-1': { alt: 'Seminario Internacional - Kickboxing Gym' },

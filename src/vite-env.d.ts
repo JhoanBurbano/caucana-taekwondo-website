@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_GA4_ID?: string;
   /** Endpoint que recibe los leads del formulario de prueba. Sin él no se envía nada. */
   readonly VITE_LEADS_ENDPOINT?: string;
+  /** ID del proyecto de Microsoft Clarity. Sin él, Clarity no se carga ni se pide consentimiento. */
+  readonly VITE_CLARITY_ID?: string;
 }
 
 interface ImportMeta {

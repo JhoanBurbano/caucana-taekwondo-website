@@ -26,11 +26,11 @@ export function PlansPanel() {
             </h4>
             {plan.note && <p className="mb-4 text-[14px] text-white/55">{plan.note}</p>}
             <p className="mb-6">
-              <span className="align-top text-[16px] text-white/45">$</span>
+              <span className="align-top text-[16px] text-white/60">$</span>
               <span className="text-[40px] leading-none text-brand" style={{ fontFamily: FONTS.heading }}>
                 {plan.price}
               </span>
-              <span className="ml-1 text-[14px] text-white/45">COP / {plan.period}</span>
+              <span className="ml-1 text-[14px] text-white/60">COP / {plan.period}</span>
             </p>
             <ul className="mb-7 flex-1 space-y-2.5">
               {plan.features.map((feature) => (

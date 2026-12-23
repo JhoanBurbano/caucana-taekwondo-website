@@ -60,7 +60,7 @@ export const SchedulePanel = memo(function SchedulePanel() {
                 {day.label}
               </h3>
               {rows.length === 0 ? (
-                <p className="text-[14px] text-white/45">Sin clases programadas.</p>
+                <p className="text-[14px] text-white/60">Sin clases programadas.</p>
               ) : (
                 <ul className="space-y-2.5">
                   {rows.map((row) => (

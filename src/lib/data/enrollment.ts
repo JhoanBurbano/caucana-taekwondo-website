@@ -12,7 +12,7 @@ export const ENROLLMENT_COSTS: EnrollmentCost[] = [
     id: 'matricula',
     name: 'Matrícula',
     price: '100.000',
-    detail: 'Pago único al inscribirse. Solo aplica a Taekwondo ITF.',
+    detail: 'Pago único al inscribirse. Solo aplica a Taekwon-Do ITF.',
     category: 'matricula',
   },
   {

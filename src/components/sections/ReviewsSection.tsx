@@ -122,7 +122,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
                 <blockquote className="flex h-full flex-col rounded-card border border-white/10 bg-black/40 p-6">
                   <div className="mb-3 flex items-center gap-3">
                     <Stars rating={review.rating} />
-                    <span className="text-[13px] tabular-nums text-white/45">{review.rating.toFixed(1)}</span>
+                    <span className="text-[13px] tabular-nums text-white/60">{review.rating.toFixed(1)}</span>
                   </div>
 
                   <p className="mb-5 flex-1 text-[15px] leading-relaxed text-white/80">“{review.text}”</p>
@@ -133,7 +133,7 @@ export const ReviewsSection = memo(function ReviewsSection() {
                       <cite className="block truncate not-italic text-[15px] font-medium text-white">
                         {review.author}
                       </cite>
-                      <span className="block text-[13px] text-white/45">{review.rank}</span>
+                      <span className="block text-[13px] text-white/60">{review.rank}</span>
                     </span>
                   </footer>
                 </blockquote>

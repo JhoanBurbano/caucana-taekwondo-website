@@ -87,7 +87,7 @@ export function OptimizedImage({
       />
       {hasError && !fallback && (
         <div className="absolute inset-0 bg-[#1A1A1A] flex items-center justify-center">
-          <span className="text-white/40 text-sm">Error al cargar imagen</span>
+          <span className="text-white/60 text-sm">Error al cargar imagen</span>
         </div>
       )}
     </div>

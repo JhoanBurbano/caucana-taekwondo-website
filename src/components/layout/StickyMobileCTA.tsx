@@ -11,7 +11,7 @@ export function StickyMobileCTA() {
       <div className="mx-auto flex max-w-lg gap-2">
         <a
           href="#inscripciones"
-          onClick={() => analytics.ctaClick('Clase de prueba gratis', 'sticky_mobile')}
+          onClick={() => analytics.trialCtaClick('barra_movil')}
           className="btn-primary min-h-12 flex-1 text-[15px]"
         >
           Clase de prueba gratis
@@ -20,9 +20,9 @@ export function StickyMobileCTA() {
           href={whatsappUrl(WHATSAPP_MESSAGES.trial)}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => analytics.whatsappClick('sticky_mobile')}
+          onClick={() => analytics.whatsappClick('barra_movil')}
           className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-[#25D366] text-white"
-          aria-label="WhatsApp"
+          aria-label="Escribir por WhatsApp"
         >
           <MessageCircle className="h-6 w-6" aria-hidden />
         </a>

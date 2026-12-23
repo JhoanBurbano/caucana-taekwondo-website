@@ -1,34 +1,13 @@
-import { useState } from 'react';
-import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
 import { NAV_LINKS } from '@/lib/data/navigation';
-import { CONTACT } from '@/lib/data/contact';
+import { CONTACT, WHATSAPP_MESSAGES, whatsappUrl } from '@/lib/data/contact';
 import { INSTAGRAM_PROFILE_URL } from '@/lib/constants/social';
 import { FONTS } from '@/lib/constants/theme';
-import { notify } from '@/lib/utils';
+import { analytics } from '@/lib/utils/analytics';
+import { NEEDS_CONSENT, openConsent } from '@/lib/utils/consent';
 import { getImageUrl } from '@/lib/assets';
 
 export function Footer() {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
-  const [sending, setSending] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
-      notify.error('Faltan datos', 'Completa nombre, correo y teléfono.');
-      return;
-    }
-    setSending(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      notify.success('Listo', 'Te avisaremos de clases, exámenes y competencias.');
-      setFormData({ name: '', email: '', phone: '' });
-    } catch {
-      notify.error('No se pudo enviar', 'Inténtalo de nuevo o escríbenos por WhatsApp.');
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <footer className="border-t border-white/10 bg-black pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0">
       <div className="container-page py-16">
@@ -47,7 +26,7 @@ export function Footer() {
                   Academia Caucana
                 </div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-light">
-                  Taekwondo ITF
+                  Taekwon-Do ITF
                 </div>
               </div>
             </div>
@@ -65,6 +44,7 @@ export function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => analytics.contactClick(label.toLowerCase(), 'pie')}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-brand"
                   aria-label={`Síguenos en ${label}`}
                 >
@@ -96,13 +76,21 @@ export function Footer() {
             <ul className="space-y-4 text-[15px] text-white/70">
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
-                <a href={`mailto:${CONTACT.email}`} className="hover:text-white">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  onClick={() => analytics.contactClick('correo', 'pie')}
+                  className="hover:text-white"
+                >
                   {CONTACT.email}
                 </a>
               </li>
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
-                <a href={`tel:${CONTACT.phoneTel}`} className="hover:text-white">
+                <a
+                  href={`tel:${CONTACT.phoneTel}`}
+                  onClick={() => analytics.contactClick('telefono', 'pie')}
+                  className="hover:text-white"
+                >
                   {CONTACT.phoneDisplay}
                 </a>
               </li>
@@ -124,59 +112,35 @@ export function Footer() {
               Novedades
             </h2>
             <p className="mb-4 text-[14px] text-white/55">Clases, exámenes y competencias. Sin spam.</p>
-            <form onSubmit={handleSubmit} className="space-y-3">
-              <label className="sr-only" htmlFor="news-name">
-                Nombre
-              </label>
-              <input
-                id="news-name"
-                type="text"
-                autoComplete="name"
-                placeholder="Nombre"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="h-11 w-full rounded-control border border-white/10 bg-white/5 px-3 text-[16px] text-white placeholder:text-white/35"
-                required
-              />
-              <label className="sr-only" htmlFor="news-email">
-                Correo
-              </label>
-              <input
-                id="news-email"
-                type="email"
-                autoComplete="email"
-                placeholder="Correo"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="h-11 w-full rounded-control border border-white/10 bg-white/5 px-3 text-[16px] text-white placeholder:text-white/35"
-                required
-              />
-              <label className="sr-only" htmlFor="news-phone">
-                Teléfono
-              </label>
-              <input
-                id="news-phone"
-                type="tel"
-                autoComplete="tel"
-                inputMode="tel"
-                placeholder="Teléfono"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="h-11 w-full rounded-control border border-white/10 bg-white/5 px-3 text-[16px] text-white placeholder:text-white/35"
-                required
-              />
-              <button type="submit" className="btn-primary w-full" disabled={sending}>
-                {sending ? 'Enviando…' : 'Recibir novedades'}
-              </button>
-            </form>
+            <a
+              href={whatsappUrl(WHATSAPP_MESSAGES.news)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => analytics.whatsappClick('pie_novedades')}
+              className="btn-secondary w-full"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden />
+              Recibir novedades por WhatsApp
+            </a>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center sm:flex-row sm:text-left">
-          <p className="text-[13px] text-white/40">
-            © {new Date().getFullYear()} Academia Caucana de Taekwondo ITF. Popayán, Cauca.
+          <p className="text-[13px] text-white/60">
+            © {new Date().getFullYear()} Academia Caucana de Taekwon-Do ITF. Popayán, Cauca.
           </p>
-          <p className="text-[13px] text-white/50">No buscamos solo campeones. Formamos mejores personas.</p>
+          <div className="flex flex-col items-center gap-1 sm:items-end">
+            <p className="text-[13px] text-white/60">No buscamos solo campeones. Formamos mejores personas.</p>
+            {NEEDS_CONSENT && (
+              <button
+                type="button"
+                onClick={openConsent}
+                className="min-h-tap text-[13px] text-white/60 underline underline-offset-2 hover:text-white"
+              >
+                Preferencias de medición
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </footer>

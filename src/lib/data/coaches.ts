@@ -26,7 +26,7 @@ export const COACHES: Coach[] = [
   {
     name: 'Maestra Ana López',
     rank: '5to Dan ITF',
-    bio: 'Experta en formas (Tuls) y filosofía del Taekwondo. Medallista panamericana dedicada a la formación integral.',
+    bio: 'Experta en formas (Tuls) y filosofía del Taekwon-Do. Medallista panamericana dedicada a la formación integral.',
     image: COACH_IMAGES[1],
   },
   {

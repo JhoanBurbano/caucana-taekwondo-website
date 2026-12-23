@@ -1,4 +1,4 @@
-export { HERO_SLIDES } from './hero';
+export { HERO } from './hero';
 export { ABOUT_TIMELINE } from './about-timeline';
 export { NAV_LINKS } from './navigation';
 export { COACHES } from './coaches';

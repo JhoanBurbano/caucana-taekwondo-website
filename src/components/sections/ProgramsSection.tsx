@@ -15,7 +15,7 @@ export function ProgramsSection() {
         <SectionTitle
           eyebrow="Qué entrenamos"
           title="Tres caminos, un mismo dojang"
-          subtitle="Taekwondo ITF como base. Kickboxing y acondicionamiento para completar el proceso."
+          subtitle="Taekwon-Do ITF como base. Kickboxing y acondicionamiento para completar el proceso."
           isInView={isInView}
         />
 
@@ -32,7 +32,7 @@ export function ProgramsSection() {
                 <img
                   src={getImageUrl(program.imageId)}
                   alt=""
-                  className="h-full w-full object-cover transition-transform duration-700 ease-apple group-hover:scale-105"
+                  className="h-full w-full object-cover object-[50%_58%] transition-transform duration-700 ease-apple group-hover:scale-105"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
