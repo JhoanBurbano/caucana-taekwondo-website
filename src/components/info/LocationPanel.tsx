@@ -33,18 +33,20 @@ export function LocationPanel() {
           <p className="mt-1 text-[13px] text-white/60">Atendemos por mensaje, no por llamada.</p>
         </div>
 
-        <div className="rounded-card border border-white/10 bg-black/40 p-5">
-          <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/60">
-            <Mail className="h-4 w-4 text-brand" aria-hidden /> Correo
-          </p>
-          <a
-            href={`mailto:${CONTACT.email}`}
-            onClick={() => analytics.contactClick('correo', 'tab_ubicacion')}
-            className="text-[17px] text-white hover:text-brand-light"
-          >
-            {CONTACT.email}
-          </a>
-        </div>
+        {CONTACT.email && (
+          <div className="rounded-card border border-white/10 bg-black/40 p-5">
+            <p className="mb-1 flex items-center gap-2 text-[13px] uppercase tracking-wider text-white/60">
+              <Mail className="h-4 w-4 text-brand" aria-hidden /> Correo
+            </p>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              onClick={() => analytics.contactClick('correo', 'tab_ubicacion')}
+              className="text-[17px] text-white hover:text-brand-light"
+            >
+              {CONTACT.email}
+            </a>
+          </div>
+        )}
 
         <a
           href={MAPS_OPEN_URL}

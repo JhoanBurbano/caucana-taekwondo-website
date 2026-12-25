@@ -7,6 +7,7 @@ import { PlansPanel } from '../info/PlansPanel';
 import { UniformPanel } from '../info/UniformPanel';
 import { LocationPanel } from '../info/LocationPanel';
 import { FONTS } from '@/lib/constants/theme';
+import { analytics } from '@/lib/utils/analytics';
 
 /**
  * Los `id` son los mismos que ya usaba la navegación cuando esto eran tres secciones
@@ -31,7 +32,10 @@ export const InfoSection = memo(function InfoSection() {
   useEffect(() => {
     const sync = () => {
       const id = window.location.hash.slice(1) as TabId;
-      if (TABS.some((t) => t.id === id)) setActive(id);
+      if (TABS.some((t) => t.id === id)) {
+        setActive(id);
+        analytics.infoTabView(id, 'enlace');
+      }
     };
     sync();
     window.addEventListener('hashchange', sync);
@@ -54,6 +58,7 @@ export const InfoSection = memo(function InfoSection() {
     const el = tabsRef.current?.querySelector<HTMLButtonElement>(`#${TABS[next].id}`);
     el?.focus();
     setActive(TABS[next].id);
+    analytics.infoTabView(TABS[next].id, 'clic');
   }, []);
 
   return (
@@ -88,7 +93,10 @@ export const InfoSection = memo(function InfoSection() {
                   aria-selected={selected}
                   aria-controls={`panel-${tab.id}`}
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(tab.id)}
+                  onClick={() => {
+                    if (tab.id !== active) analytics.infoTabView(tab.id, 'clic');
+                    setActive(tab.id);
+                  }}
                   className={`flex shrink-0 items-center gap-3 rounded-control border px-4 py-3 text-left transition-colors duration-200 lg:w-full ${
                     selected
                       ? 'border-brand/50 bg-brand/10 text-white'

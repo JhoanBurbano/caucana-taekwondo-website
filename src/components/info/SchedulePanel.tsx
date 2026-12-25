@@ -17,7 +17,7 @@ function SlotCard({ slot }: { slot: ClassSlot }) {
   return (
     <div className={`rounded-xl border px-3 py-2 ${DISCIPLINE_STYLES[slot.discipline]}`}>
       <p className="text-[13px] font-semibold leading-tight">{slot.title}</p>
-      {slot.detail && <p className="mt-0.5 text-[12px] leading-tight opacity-75">{slot.detail}</p>}
+      {slot.detail && <p className="mt-0.5 text-[12px] leading-tight">{slot.detail}</p>}
     </div>
   );
 }

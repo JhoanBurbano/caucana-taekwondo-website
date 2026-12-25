@@ -39,6 +39,8 @@ export const CoachesSection = memo(function CoachesSection() {
               alt={`${m.name}, director de la Academia Caucana`}
               width={1400}
               height={1400}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-surface-grouped" />

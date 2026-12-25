@@ -24,6 +24,12 @@ function sitemap(outDir: string): Plugin {
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>${SITE_URL}privacidad.html</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
 </urlset>
 `;
       writeFileSync(path.resolve(__dirname, outDir, 'sitemap.xml'), xml);

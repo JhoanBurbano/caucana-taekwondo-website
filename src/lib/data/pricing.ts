@@ -31,7 +31,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     ],
     featured: true,
     cta: 'Elegir trimestral',
-    note: 'El más elegido para sostener el hábito.',
+    note: 'Para sostener el hábito, con 10% de ahorro.',
   },
   {
     name: 'Anual',

@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'motion/react';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { SectionTitle } from '@/shared/SectionTitle';
 import { AGE_GROUPS } from '@/lib/data/groups';
@@ -23,6 +23,23 @@ export function TrialSection() {
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
+  const started = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  // Sin margen extra: «visto» es que al menos un tercio del formulario está en pantalla.
+  const formSeen = useInView(formRef, { once: true, amount: 0.3 });
+
+  // Embudo del formulario: visto → empezado → enviado (docs/KPIS.md).
+  useEffect(() => {
+    if (formSeen) analytics.trialFormView();
+  }, [formSeen]);
+
+  const onFirstFocus = (e: React.FocusEvent<HTMLFormElement>) => {
+    if (started.current) return;
+    const campo = (e.target as HTMLElement).getAttribute('name') ?? (e.target as HTMLElement).id;
+    if (!campo) return;
+    started.current = true;
+    analytics.trialFormStart(campo);
+  };
 
   const revalidate = (field: Field, nextName = name, nextPhone = phone) => {
     const all = validateTrial(nextName, nextPhone);
@@ -70,6 +87,8 @@ export function TrialSection() {
         />
 
         <motion.form
+          ref={formRef}
+          onFocus={onFirstFocus}
           onSubmit={onSubmit}
           noValidate
           aria-label="Reservar clase de prueba"
@@ -139,6 +158,7 @@ export function TrialSection() {
                 </label>
                 <select
                   id="trial-group"
+                  name="group"
                   value={group}
                   onChange={(e) => setGroup(e.target.value)}
                   className="h-12 w-full rounded-control border border-white/15 bg-black/40 px-3 text-[16px] text-white hover:border-white/30"
@@ -156,6 +176,7 @@ export function TrialSection() {
                 </label>
                 <select
                   id="trial-program"
+                  name="program"
                   value={program}
                   onChange={(e) => setProgram(e.target.value)}
                   className="h-12 w-full rounded-control border border-white/15 bg-black/40 px-3 text-[16px] text-white hover:border-white/30"
