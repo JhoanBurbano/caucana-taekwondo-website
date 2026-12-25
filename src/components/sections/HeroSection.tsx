@@ -44,7 +44,7 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/30 lg:via-transparent lg:to-black/20" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-black via-black/40 to-transparent lg:block" />
-        <div className="grain" />
+        <div className="grain hidden lg:block" />
       </div>
 
       <div className="container-page relative z-10 w-full">
@@ -57,8 +57,12 @@ export function HeroSection() {
             {HERO.eyebrow}
           </motion.p>
 
-          <motion.h1
-            {...enter(0.06)}
+          {/*
+            El H1, el subtítulo y los botones se pintan sin animación de entrada: el
+            subtítulo es el elemento LCP y, entrando desde opacidad 0, retrasaba el LCP
+            móvil a ~5 s. Solo la etiqueta y las cifras conservan el fundido.
+          */}
+          <h1
             id="hero-title"
             className="mb-4 text-white"
             style={{
@@ -77,13 +81,11 @@ export function HeroSection() {
             >
               Popayán, Cauca
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p {...enter(0.12)} className="mb-8 max-w-xl text-body text-white/85">
-            {HERO.subtitle}
-          </motion.p>
+          <p className="mb-8 max-w-xl text-body text-white/85">{HERO.subtitle}</p>
 
-          <motion.div {...enter(0.18)} className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+          <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
             <a
               href="#inscripciones"
               onClick={() => analytics.trialCtaClick('hero')}
@@ -98,7 +100,7 @@ export function HeroSection() {
             <a href="#programas" className="btn-secondary min-h-12 px-7">
               Ver programas
             </a>
-          </motion.div>
+          </div>
 
           {/*
             Cifras: en móvil una fila compacta de 4 (antes eran tarjetas 2×2 que
@@ -106,7 +108,7 @@ export function HeroSection() {
           */}
           <motion.ul
             {...enter(0.26)}
-            className="mt-8 grid grid-cols-4 divide-x divide-white/10 rounded-card border border-white/12 bg-black/45 py-3 backdrop-blur-md sm:mt-10 sm:max-w-xl"
+            className="mt-8 grid grid-cols-4 divide-x divide-white/10 rounded-card border border-white/12 bg-black/70 py-3 sm:mt-10 sm:max-w-xl"
             aria-label="Cifras de la academia"
           >
             {ACADEMY_STATS.map((stat) => (

@@ -94,4 +94,13 @@ export const analytics = {
 
   /** Clic en «Pedir el uniforme» (paso de la inscripción ya decidida). */
   uniformClick: (origen: string) => trackEvent('uniforme_pedido', { origen }),
+
+  /** El formulario de clase de prueba entró en pantalla (una vez por carga). Denominador del embudo. */
+  trialFormView: () => trackEvent('clase_prueba_vista'),
+
+  /** Primera vez que la persona toca un campo del formulario (una vez por carga). */
+  trialFormStart: (campo: string) => trackEvent('clase_prueba_inicio', { campo }),
+
+  /** Cambio de pestaña en «Información práctica»: horarios, planes, uniforme o cómo llegar. */
+  infoTabView: (pestana: string, origen: 'clic' | 'enlace') => trackEvent('info_pestana', { pestana, origen }),
 };

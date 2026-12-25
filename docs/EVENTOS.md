@@ -8,7 +8,7 @@ Qué se mide en el sitio, dónde se envía y con qué permiso. El código está 
 
 | Herramienta | Qué mide | ¿Se carga sin permiso? | Se activa con |
 |---|---|---|---|
-| **Vercel Web Analytics** | Visitas, referencias y los eventos de abajo | Sí: no usa cookies ni identifica personas | Activar *Analytics* en el proyecto de Vercel. Los eventos personalizados necesitan plan Pro. |
+| **Vercel Web Analytics** | Visitas, referencias y los eventos de abajo | Sí: no usa cookies ni identifica personas | Activo en el proyecto de Vercel. Los eventos personalizados se ven en *Analytics → Events* (el equipo está en plan Pro). |
 | **Microsoft Clarity** | Mapas de calor y grabaciones de sesión | **No**: solo si la persona acepta el aviso | `VITE_CLARITY_ID` en las variables de entorno de Vercel (Production) y volver a desplegar |
 | **Google Analytics 4** (opcional) | Los mismos eventos | **No**: solo si la persona acepta el aviso | `VITE_GA4_ID` |
 
@@ -29,14 +29,19 @@ registro de leads (`docs/LEADS.md`).
 | `clase_prueba_enviada` | El formulario pasa la validación y se abre WhatsApp con el mensaje. Es el lead: la **inscripción** empieza aquí. | `grupo`: id del grupo de edad · `programa`: `taekwondo`, `kickboxing`, `acondicionamiento` |
 | `clase_prueba_error` | Se intenta enviar el formulario con datos inválidos | `campos`: los que fallaron, p. ej. `name,phone` |
 | `whatsapp_click` | Clic en cualquier enlace a WhatsApp | `origen`: `boton_flotante`, `barra_movil`, `pie_formulario`, `pie_novedades`, `horarios`, `plan_<nombre>` |
-| `contacto_click` | Clic en otro canal de contacto | `canal`: `mapa`, `telefono`, `correo`, `instagram`, `facebook`, `youtube` · `origen`: `tab_ubicacion`, `pie`, `seccion_instagram` |
+| `contacto_click` | Clic en otro canal de contacto | `canal`: `mapa`, `telefono`, `instagram` (y `correo` o la red que se agregue en `SOCIAL_LINKS` cuando existan) · `origen`: `tab_ubicacion`, `pie`, `seccion_instagram` |
 | `uniforme_pedido` | Clic en «Pedir el uniforme» (alguien ya decidió inscribirse) | `origen`: `tab_uniforme` |
+| `clase_prueba_vista` | Al menos un tercio del formulario de clase de prueba entra en pantalla. Una vez por carga. | — |
+| `clase_prueba_inicio` | La persona toca por primera vez un campo del formulario. Una vez por carga. | `campo`: `name`, `phone`, `group`, `program` |
+| `info_pestana` | Se abre una pestaña de «Información práctica» | `pestana`: `horarios`, `planes`, `uniforme`, `contacto` · `origen`: `clic` (pestaña o teclado), `enlace` (menú o URL con `#`) |
 
-## Embudo sugerido
+## Embudo
+
+Las fórmulas y la North Star están en `docs/KPIS.md`.
 
 1. Visitas (Vercel Analytics)
-2. `clase_prueba_cta` — intención
-3. `clase_prueba_enviada` — lead
+2. `clase_prueba_cta` o `info_pestana` — intención
+3. `clase_prueba_vista` → `clase_prueba_inicio` → `clase_prueba_enviada` — embudo del formulario; `clase_prueba_enviada` es el lead
 4. `uniforme_pedido` — inscripción confirmada
 
 `clase_prueba_error` alto frente a `clase_prueba_enviada` indica fricción en el

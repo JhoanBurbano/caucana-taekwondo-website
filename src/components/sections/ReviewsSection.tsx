@@ -153,7 +153,8 @@ export const ReviewsSection = memo(function ReviewsSection() {
               <ChevronLeft className="h-5 w-5" aria-hidden />
             </button>
 
-            <div className="flex gap-2" role="tablist" aria-label="Grupo de testimonios">
+            {/* Cada punto tiene un área táctil de 24 px (WCAG 2.5.8) aunque se dibuje de 8 px. */}
+            <div className="flex" role="tablist" aria-label="Grupo de testimonios">
               {Array.from({ length: pages }).map((_, i) => (
                 <button
                   key={i}
@@ -162,10 +163,15 @@ export const ReviewsSection = memo(function ReviewsSection() {
                   aria-selected={i === current}
                   aria-label={`Grupo ${i + 1} de ${pages}`}
                   onClick={() => setIndex(i)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    i === current ? 'w-6 bg-brand' : 'w-2 bg-white/25 hover:bg-white/45'
-                  }`}
-                />
+                  className="group inline-flex h-6 min-w-6 items-center justify-center px-1"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${
+                      i === current ? 'w-6 bg-brand' : 'w-2 bg-white/25 group-hover:bg-white/45'
+                    }`}
+                    aria-hidden
+                  />
+                </button>
               ))}
             </div>
 

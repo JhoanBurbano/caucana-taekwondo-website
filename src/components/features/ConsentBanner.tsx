@@ -30,7 +30,10 @@ export function ConsentBanner() {
     >
       <p className="text-[14px] leading-relaxed text-white/85">
         ¿Nos dejas medir cómo se usa el sitio? Usamos herramientas que registran clics y
-        recorridos de forma anónima para mejorarlo. No guardamos tu nombre ni tu teléfono.
+        recorridos de forma anónima para mejorarlo. No guardamos tu nombre ni tu teléfono.{' '}
+        <a href="/privacidad.html" className="underline underline-offset-2 hover:text-white">
+          Más detalles
+        </a>
       </p>
       <div className="mt-3 flex gap-2">
         <button type="button" onClick={() => choose('granted')} className="btn-primary h-11 flex-1 text-[15px]">

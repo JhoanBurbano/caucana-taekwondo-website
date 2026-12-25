@@ -184,7 +184,9 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* El zoom lento solo en escritorio: en móvil repintaba la foto a pantalla completa
+   (con la textura en modo overlay encima) en cada cuadro durante 18 s. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
   .hero-media.is-active {
     animation: kenburns 18s ease-out forwards;
   }
@@ -199,52 +201,9 @@
   }
 }
 
-.progress-track {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 4px;
-}
-
-.progress-track .progress-fill {
-  height: 3px;
-  width: 2.25rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.progress-track[data-active='true'] .progress-fill {
-  background: #ff3b30;
-}
-
-.progress-track[data-active='true'] .progress-fill {
-  animation: progressFill 6s linear forwards;
-}
-
-@keyframes progressFill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.progress-fill {
-  display: block;
-  transform-origin: left center;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-media.is-active {
     animation: none;
-  }
-
-  .progress-track[data-active='true'] .progress-fill {
-    animation: none;
-    transform: scaleX(1);
   }
 }
 
